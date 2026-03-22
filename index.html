@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Co-work: Nhân Viên AI 24/7 — Ebook Hướng Dẫn Toàn Diện</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:  #0a0804;
+  --gold:   #b8973a;
+  --gold2:  #d4af5a;
+  --gold3:  #e8cb7e;
+  --cream:  #faf4e8;
+  --text:   #1c160c;
+  --muted:  #6b5d42;
+  --line:   rgba(184,151,58,0.2);
+  --glow:   rgba(184,151,58,0.07);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Jost',sans-serif;
+  background:var(--black);
+  color:var(--cream);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ── CURSOR ── */
+.cursor{position:fixed;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transition:transform .1s;mix-blend-mode:difference;}
+.cursor-ring{position:fixed;width:32px;height:32px;border:1px solid rgba(184,151,58,.5);border-radius:50%;pointer-events:none;z-index:9998;transition:all .15s ease;}
+
+/* ── NOISE ── */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:.4;}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;display:grid;grid-template-columns:1fr 1fr;
+  position:relative;overflow:hidden;
+}
+#hero::after{
+  content:'';position:absolute;inset:0;
+  background:
+    linear-gradient(105deg,rgba(184,151,58,.04) 1px,transparent 1px),
+    linear-gradient(195deg,rgba(184,151,58,.04) 1px,transparent 1px);
+  background-size:80px 80px;animation:gridShift 20s linear infinite;
+}
+@keyframes gridShift{0%{background-position:0 0}100%{background-position:80px 80px}}
+
+.hero-glow{position:absolute;width:700px;height:700px;background:radial-gradient(ellipse,rgba(184,151,58,.09) 0%,transparent 70%);left:-150px;top:50%;transform:translateY(-50%);pointer-events:none;}
+
+.hero-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:90px 60px 90px 80px;position:relative;z-index:2;
+}
+.hero-right{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  padding:60px 80px 60px 40px;z-index:2;
+}
+
+/* eyebrow */
+.eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:30px;animation:fadeInUp .8s ease both;}
+.eyebrow-line{width:40px;height:1px;background:var(--gold);}
+.eyebrow-text{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);font-weight:500;}
+
+/* hero title */
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(46px,5.8vw,80px);
+  font-weight:300;line-height:1.03;color:var(--cream);
+  margin-bottom:10px;animation:fadeInUp .8s .1s ease both;
+}
+.hero-title em{font-style:italic;font-weight:600;color:var(--gold2);display:block;}
+
+.hero-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(15px,2vw,20px);color:rgba(250,244,232,.5);
+  font-weight:300;font-style:italic;line-height:1.75;
+  max-width:430px;margin:26px 0 44px;
+  animation:fadeInUp .8s .2s ease both;
+}
+
+/* CTA group */
+.hero-cta{display:flex;align-items:center;gap:28px;animation:fadeInUp .8s .35s ease both;flex-wrap:wrap;}
+.btn-primary{
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:var(--black);font-family:'Jost',sans-serif;font-size:11px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;padding:18px 46px;
+  border:none;cursor:none;text-decoration:none;display:inline-flex;align-items:center;gap:10px;
+  transition:all .3s;position:relative;overflow:hidden;
+}
+.btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--gold2),var(--gold3));opacity:0;transition:opacity .3s;}
+.btn-primary:hover::before{opacity:1;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 60px rgba(184,151,58,.4);}
+.btn-primary span{position:relative;z-index:1;}
+.btn-ghost{
+  color:rgba(250,244,232,.45);font-size:11px;letter-spacing:3px;text-transform:uppercase;
+  text-decoration:none;border-bottom:1px solid rgba(250,244,232,.2);padding-bottom:2px;
+  transition:all .3s;cursor:none;
+}
+.btn-ghost:hover{color:var(--gold);border-color:var(--gold);}
+
+/* hero stats */
+.hero-stats{display:flex;gap:36px;margin-top:52px;padding-top:36px;border-top:1px solid var(--line);animation:fadeInUp .8s .5s ease both;flex-wrap:wrap;}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;color:var(--gold2);display:block;line-height:1;}
+.stat-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(250,244,232,.3);margin-top:5px;}
+
+@keyframes fadeInUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+/* ── EBOOK MOCKUP ── */
+.mockup-wrap{position:relative;width:300px;animation:fadeInUp .8s .3s ease both;}
+.ebook-cover{
+  width:230px;height:320px;
+  background:linear-gradient(145deg,#1a1408,#0d0a04);
+  border:1px solid rgba(184,151,58,.35);
+  position:relative;
+  box-shadow:10px 16px 50px rgba(0,0,0,.85),-2px 0 0 rgba(184,151,58,.12),inset 0 0 60px rgba(184,151,58,.05);
+  transform:perspective(900px) rotateY(-9deg) rotateX(2deg);
+  transition:transform .5s ease;
+}
+.ebook-cover:hover{transform:perspective(900px) rotateY(-2deg) rotateX(0);}
+.ebook-spine{position:absolute;left:-20px;top:0;bottom:0;width:20px;background:linear-gradient(180deg,#2a1f08,#1a1208);border-left:1px solid rgba(184,151,58,.15);transform:perspective(900px) rotateY(-75deg);transform-origin:right;}
+.ebook-inner{padding:28px 22px;height:100%;display:flex;flex-direction:column;justify-content:space-between;position:relative;}
+.ebook-inner::before,.ebook-inner::after{content:'';position:absolute;left:12px;right:12px;height:1px;background:linear-gradient(90deg,transparent,rgba(184,151,58,.35),transparent);}
+.ebook-inner::before{top:18px;}.ebook-inner::after{bottom:18px;}
+.ebook-badge{display:inline-block;border:1px solid rgba(184,151,58,.3);color:var(--gold);font-size:8px;letter-spacing:3px;text-transform:uppercase;padding:4px 9px;margin-bottom:10px;}
+.ebook-ttl{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--cream);line-height:1.2;}
+.ebook-sub{font-size:9px;letter-spacing:2px;color:rgba(250,244,232,.3);text-transform:uppercase;margin-top:5px;}
+.ebook-pages{font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;}
+.ebook-shadow{position:absolute;bottom:-28px;left:20px;right:0;height:28px;background:radial-gradient(ellipse,rgba(0,0,0,.65) 0%,transparent 70%);filter:blur(8px);}
+
+/* rotating badge */
+.float-badge{
+  position:absolute;top:-18px;right:-18px;
+  width:78px;height:78px;border:1px solid var(--gold);border-radius:50%;
+  background:var(--black);display:flex;align-items:center;justify-content:center;
+  animation:rotateSlow 12s linear infinite;
+}
+.float-badge-inner{font-size:7px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;text-align:center;line-height:1.4;}
+@keyframes rotateSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* ── MARQUEE ── */
+.marquee-strip{background:var(--gold);padding:14px 0;overflow:hidden;}
+.marquee-track{display:flex;animation:marquee 22s linear infinite;white-space:nowrap;}
+.marquee-item{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--black);font-weight:600;padding:0 28px;display:flex;align-items:center;gap:14px;}
+.marquee-dot{width:5px;height:5px;background:var(--black);border-radius:50%;opacity:.4;flex-shrink:0;}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SECTIONS COMMON ── */
+.section{padding:120px 80px;position:relative;}
+.section-inner{max-width:1100px;margin:0 auto;}
+.s-label{display:flex;align-items:center;gap:14px;margin-bottom:20px;}
+.s-label-line{width:32px;height:1px;background:var(--gold);}
+.s-label-text{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);font-weight:500;}
+.s-heading{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,4.5vw,62px);font-weight:300;color:var(--cream);line-height:1.08;}
+.s-heading em{font-style:italic;color:var(--gold2);}
+
+/* ── PAIN SECTION ── */
+#pain{background:#0c0a05;}
+.pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:60px;}
+.pain-card{
+  background:rgba(250,244,232,.02);border:1px solid var(--line);
+  padding:36px 32px;position:relative;overflow:hidden;transition:all .4s;
+}
+.pain-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(184,151,58,.5),transparent);transform:scaleX(0);transition:transform .4s;}
+.pain-card:hover{background:rgba(184,151,58,.04);transform:translateY(-4px);}
+.pain-card:hover::before{transform:scaleX(1);}
+.pain-icon{font-size:30px;margin-bottom:18px;display:block;}
+.pain-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--cream);margin-bottom:10px;}
+.pain-desc{font-size:14px;line-height:1.78;color:rgba(250,244,232,.4);font-weight:300;}
+
+/* ── WHAT INSIDE ── */
+#inside{background:#0d0b06;}
+.chapters-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;margin-top:60px;}
+.ch-card{
+  background:rgba(250,244,232,.02);border:1px solid var(--line);
+  padding:42px;position:relative;overflow:hidden;transition:all .4s;cursor:none;
+}
+.ch-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transition:transform .4s;}
+.ch-card:hover{background:rgba(184,151,58,.04);transform:translateY(-4px);}
+.ch-card:hover::before{transform:scaleX(1);}
+.ch-num{font-family:'Cormorant Garamond',serif;font-size:80px;font-weight:700;color:rgba(184,151,58,.07);line-height:1;position:absolute;right:22px;top:16px;font-style:italic;transition:color .4s;}
+.ch-card:hover .ch-num{color:rgba(184,151,58,.15);}
+.ch-icon{font-size:34px;margin-bottom:18px;display:block;}
+.ch-tag{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:block;}
+.ch-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:var(--cream);margin-bottom:12px;line-height:1.2;}
+.ch-desc{font-size:14px;line-height:1.78;color:rgba(250,244,232,.42);font-weight:300;}
+.ch-chips{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;}
+.chip{border:1px solid rgba(184,151,58,.2);color:rgba(184,151,58,.6);font-size:10px;letter-spacing:1.5px;padding:5px 12px;text-transform:uppercase;}
+
+/* ── FEATURES ── */
+#features{background:var(--black);}
+.features-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:60px;}
+.feature-list{display:flex;flex-direction:column;gap:0;}
+.feature-item{display:flex;gap:20px;padding:28px 0;border-bottom:1px solid var(--line);align-items:flex-start;transition:all .3s;cursor:none;}
+.feature-item:first-child{border-top:1px solid var(--line);}
+.feature-item:hover .fi-icon{background:rgba(184,151,58,.12);}
+.fi-icon{width:46px;height:46px;border:1px solid rgba(184,151,58,.25);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;transition:background .3s;}
+.fi-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--cream);margin-bottom:5px;}
+.fi-desc{font-size:13.5px;line-height:1.72;color:rgba(250,244,232,.38);font-weight:300;}
+.visual-panel{position:relative;height:520px;}
+.vc{position:absolute;background:rgba(250,244,232,.025);border:1px solid var(--line);padding:28px;}
+.vc1{top:0;left:0;right:60px;}
+.vc2{bottom:0;right:0;left:60px;}
+.vc-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:block;}
+.vc-big{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:700;color:var(--gold2);line-height:1;display:block;}
+.vc-text{font-size:13px;color:rgba(250,244,232,.38);margin-top:6px;line-height:1.6;}
+.prog-stat{margin-top:20px;}
+.prog-label{display:flex;justify-content:space-between;font-size:11px;color:rgba(250,244,232,.38);margin-bottom:6px;letter-spacing:1px;}
+.prog-track{height:2px;background:rgba(250,244,232,.07);position:relative;}
+.prog-fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--gold),var(--gold2));}
+
+/* ── TESTIMONIALS ── */
+#social{background:linear-gradient(180deg,#0d0b06,var(--black));}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px;}
+.testi-card{background:rgba(250,244,232,.025);border:1px solid var(--line);padding:36px 32px;position:relative;transition:all .4s;}
+.testi-card:hover{background:rgba(184,151,58,.04);border-color:rgba(184,151,58,.3);}
+.stars{color:var(--gold);font-size:12px;letter-spacing:3px;margin-bottom:20px;display:block;}
+.testi-q{font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:rgba(250,244,232,.72);line-height:1.72;font-weight:300;margin-bottom:24px;}
+.testi-author{display:flex;align-items:center;gap:12px;}
+.author-av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:var(--black);background:linear-gradient(135deg,var(--gold),var(--gold2));font-family:'Cormorant Garamond',serif;}
+.author-name{font-size:13px;font-weight:500;color:var(--cream);display:block;}
+.author-role{font-size:11px;color:rgba(250,244,232,.3);letter-spacing:1px;}
+
+/* ── PRICING ── */
+#pricing{background:#0d0b06;}
+.pricing-wrap{max-width:700px;margin:60px auto 0;text-align:center;}
+.pricing-card{background:var(--black);border:1px solid rgba(184,151,58,.3);padding:64px 52px;position:relative;overflow:hidden;}
+.pricing-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold2),transparent);}
+.p-glow{position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(184,151,58,.07),transparent);pointer-events:none;}
+.p-badge{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--black);font-size:9px;letter-spacing:3px;text-transform:uppercase;font-weight:700;padding:7px 20px;margin-bottom:30px;}
+.p-title{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:300;color:rgba(250,244,232,.48);margin-bottom:16px;font-style:italic;}
+.price-row{display:flex;align-items:flex-start;justify-content:center;gap:6px;margin-bottom:8px;}
+.price-cur{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;color:var(--gold);margin-top:14px;}
+.price-amt{font-family:'Cormorant Garamond',serif;font-size:96px;font-weight:700;color:var(--cream);line-height:1;}
+.price-old{font-size:17px;color:rgba(250,244,232,.22);text-decoration:line-through;margin-bottom:32px;display:block;}
+.p-divider{width:60px;height:1px;background:var(--line);margin:30px auto;}
+.p-features{list-style:none;display:flex;flex-direction:column;gap:14px;text-align:left;margin-bottom:44px;}
+.p-features li{display:flex;align-items:center;gap:14px;font-size:14.5px;color:rgba(250,244,232,.58);font-weight:300;}
+.p-features li::before{content:'✦';color:var(--gold);font-size:10px;flex-shrink:0;}
+.btn-cta{
+  width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:var(--black);font-family:'Jost',sans-serif;font-size:12px;font-weight:700;
+  letter-spacing:4px;text-transform:uppercase;padding:24px 40px;border:none;
+  cursor:none;text-decoration:none;display:block;transition:all .3s;
+  position:relative;overflow:hidden;
+}
+.btn-cta::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--gold2),var(--gold3));opacity:0;transition:opacity .3s;}
+.btn-cta:hover::after{opacity:1;}
+.btn-cta:hover{transform:translateY(-2px);box-shadow:0 22px 65px rgba(184,151,58,.42);}
+.p-note{font-size:12px;color:rgba(250,244,232,.22);margin-top:18px;letter-spacing:1px;}
+
+/* ── FAQ ── */
+#faq{background:var(--black);}
+.faq-list{max-width:720px;margin:60px auto 0;display:flex;flex-direction:column;gap:2px;}
+.faq-item{background:rgba(250,244,232,.02);border:1px solid var(--line);overflow:hidden;transition:border-color .3s;}
+.faq-item.open{border-color:rgba(184,151,58,.3);}
+.faq-q{padding:24px 28px;display:flex;justify-content:space-between;align-items:center;cursor:none;font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:400;color:var(--cream);transition:color .3s;user-select:none;}
+.faq-q:hover{color:var(--gold2);}
+.faq-icon{width:28px;height:28px;border:1px solid rgba(184,151,58,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:16px;transition:transform .3s;flex-shrink:0;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s ease;padding:0 28px;}
+.faq-item.open .faq-a{max-height:240px;padding:0 28px 26px;}
+.faq-a-inner{font-size:15px;line-height:1.82;color:rgba(250,244,232,.42);font-weight:300;border-top:1px solid var(--line);padding-top:18px;}
+
+/* ── URGENCY BANNER ── */
+#urgency{
+  background:linear-gradient(135deg,rgba(184,151,58,.12),rgba(184,151,58,.06));
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:50px 80px;text-align:center;
+}
+.urg-title{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3.5vw,40px);font-weight:300;color:var(--cream);margin-bottom:14px;}
+.urg-title em{font-style:italic;color:var(--gold2);}
+.urg-sub{font-size:14px;color:rgba(250,244,232,.4);margin-bottom:32px;letter-spacing:1px;}
+.urg-cta{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--black);font-family:'Jost',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:18px 46px;text-decoration:none;cursor:none;transition:all .3s;position:relative;overflow:hidden;}
+.urg-cta::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--gold2),var(--gold3));opacity:0;transition:opacity .3s;}
+.urg-cta:hover::before{opacity:1;}
+.urg-cta:hover{transform:translateY(-2px);box-shadow:0 18px 50px rgba(184,151,58,.4);}
+.urg-cta span{position:relative;z-index:1;}
+
+/* ── FOOTER ── */
+footer{background:#060402;padding:60px 80px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-style:italic;color:var(--gold);font-weight:300;}
+.footer-note{font-size:11px;letter-spacing:2px;color:rgba(250,244,232,.18);text-transform:uppercase;}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  #hero{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .hero-left{padding:120px 30px 70px;}
+  .section{padding:80px 30px;}
+  .pain-grid,.chapters-grid,.testi-grid{grid-template-columns:1fr;}
+  .features-layout{grid-template-columns:1fr;}
+  .visual-panel{display:none;}
+  footer{padding:40px 30px;flex-direction:column;text-align:center;}
+  #urgency{padding:50px 30px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="hero">
+  <div class="hero-glow"></div>
+
+  <div class="hero-left">
+    <div class="eyebrow">
+      <span class="eyebrow-line"></span>
+      <span class="eyebrow-text">Ebook Cao Cấp · Hướng Dẫn Toàn Diện 2025</span>
+    </div>
+
+    <h1 class="hero-title">
+      Biến Claude Thành
+      <em>Nhân Viên AI Chạy 24/7</em>
+    </h1>
+
+    <p class="hero-sub">
+      Hầu hết mọi người đang lãng phí 90% sức mạnh của Claude Co-work. Ebook này cho bạn hệ thống hoàn chỉnh — từ thiết lập đến tự động hóa toàn bộ công việc trong một buổi chiều.
+    </p>
+
+    <div class="hero-cta">
+      <a href="#pricing" class="btn-primary">
+        <span>Sở Hữu Ngay</span>
+        <span>→</span>
+      </a>
+      <a href="#inside" class="btn-ghost">Xem Nội Dung</a>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">4</span>
+        <span class="stat-label">Chương đầy đủ</span>
+      </div>
+      <div>
+        <span class="stat-num">7</span>
+        <span class="stat-label">Skills cốt lõi</span>
+      </div>
+      <div>
+        <span class="stat-num">38+</span>
+        <span class="stat-label">Connectors</span>
+      </div>
+      <div>
+        <span class="stat-num">24/7</span>
+        <span class="stat-label">Tự động hóa</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- EBOOK MOCKUP -->
+  <div class="hero-right">
+    <div class="mockup-wrap">
+      <div class="float-badge">
+        <div class="float-badge-inner">⭐ EBOOK<br>CAO CẤP ⭐</div>
+      </div>
+      <div class="ebook-cover">
+        <div class="ebook-spine"></div>
+        <div class="ebook-inner">
+          <div>
+            <div class="ebook-badge">Ebook · 2025</div>
+            <div class="ebook-ttl">Claude Co-work<br>Nhân Viên AI 24/7</div>
+            <div class="ebook-sub">Hướng Dẫn Toàn Diện</div>
+          </div>
+          <div class="ebook-pages">4 Chương · 7 Skills · 38+ Connectors</div>
+        </div>
+        <div class="ebook-shadow"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MARQUEE ══════════ -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span class="marquee-item">✦ Tự Động Hóa Công Việc <span class="marquee-dot"></span></span>
+    <span class="marquee-item">✦ Không Cần Kỹ Thuật <span class="marquee-dot"></span></span>
+    <span class="marquee-item">✦ Thiết Lập Một Lần — Chạy Mãi Mãi <span class="marquee-dot"></span></span>
+    <span class="marquee-item">✦ 7 Skills Miễn Phí Bên Trong <span class="marquee-dot"></span></span>
+    <span class="marquee-item">✦ Hoàn Tiền 7 Ngày <span class="marquee-dot"></span></span>
+    <span class="marquee-item">✦ Nhận Ngay Sau Thanh Toán <span class="marquee-dot"></span></span>
+    <span class="marquee-item">✦ Tự Động Hóa Công Việc <span class="marquee-dot"></span></span>
+    <span class="marquee-item">✦ Không Cần Kỹ Thuật <span class="marquee-dot"></span></span>
+    <span class="marquee-item">✦ Thiết Lập Một Lần — Chạy Mãi Mãi <span class="marquee-dot"></span></span>
+    <span class="marquee-item">✦ 7 Skills Miễn Phí Bên Trong <span class="marquee-dot"></span></span>
+    <span class="marquee-item">✦ Hoàn Tiền 7 Ngày <span class="marquee-dot"></span></span>
+    <span class="marquee-item">✦ Nhận Ngay Sau Thanh Toán <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- ══════════ PAIN POINTS ══════════ -->
+<section id="pain" class="section">
+  <div class="section-inner">
+    <div class="s-label reveal">
+      <span class="s-label-line"></span>
+      <span class="s-label-text">Bạn Có Đang Bị Như Vậy?</span>
+    </div>
+    <h2 class="s-heading reveal">Tại Sao Claude Không Làm<br><em>Được Những Gì Bạn Muốn?</em></h2>
+
+    <div class="pain-grid" style="margin-top:60px;">
+      <div class="pain-card reveal">
+        <span class="pain-icon">🔄</span>
+        <div class="pain-title">Giải Thích Lại Từ Đầu Mỗi Ngày</div>
+        <div class="pain-desc">Mỗi sáng mở Claude, bạn lại phải kể cho nó nghe bạn là ai, bạn làm gì, bạn muốn gì. Không có gì được nhớ lại. Không có gì được học.</div>
+      </div>
+      <div class="pain-card reveal">
+        <span class="pain-icon">📋</span>
+        <div class="pain-title">Prompt Dài Mà Kết Quả Vẫn Lởm</div>
+        <div class="pain-desc">Bạn viết prompt chi tiết 10 dòng, Claude vẫn cho ra kết quả chung chung, không phù hợp với phong cách hay yêu cầu cụ thể của bạn.</div>
+      </div>
+      <div class="pain-card reveal">
+        <span class="pain-icon">😴</span>
+        <div class="pain-title">Claude Chỉ Hoạt Động Khi Bạn Ngồi Đó</div>
+        <div class="pain-desc">Trong khi đối thủ đang có AI chạy báo cáo, quét email, tổng hợp tin tức lúc 7 giờ sáng — bạn vẫn đang làm thủ công từng bước một.</div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:56px;" class="reveal">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3vw,34px);font-style:italic;color:rgba(250,244,232,.45);line-height:1.4;max-width:680px;margin:0 auto;">
+        "Vấn đề không phải Claude — vấn đề là bạn chưa biết cách<br><em style="color:var(--gold2);">thiết lập nó đúng cách."</em>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ INSIDE ══════════ -->
+<section id="inside" class="section">
+  <div class="section-inner">
+    <div class="s-label reveal">
+      <span class="s-label-line"></span>
+      <span class="s-label-text">Bên Trong Ebook</span>
+    </div>
+    <h2 class="s-heading reveal">4 Chương Dẫn Bạn Từ<br><em>Zero Đến Tự Động Hóa Hoàn Toàn</em></h2>
+
+    <div class="chapters-grid">
+      <div class="ch-card reveal">
+        <span class="ch-num">01</span>
+        <span class="ch-icon">🧠</span>
+        <span class="ch-tag">Nền Tảng</span>
+        <h3 class="ch-title">Claude Co-work Là Gì & Tại Sao Nó Khác Biệt</h3>
+        <p class="ch-desc">Phá vỡ quan niệm sai lầm về Claude. Hiểu tại sao 90% người dùng đang bỏ lãng 9/10 tiềm năng. So sánh trực quan người dùng cơ bản vs người dùng siêu năng lực.</p>
+        <div class="ch-chips">
+          <span class="chip">Bước 0 quan trọng</span>
+          <span class="chip">Thư mục dự án</span>
+          <span class="chip">Cơ chế hoạt động</span>
+        </div>
+      </div>
+
+      <div class="ch-card reveal">
+        <span class="ch-num">02</span>
+        <span class="ch-icon">⚡</span>
+        <span class="ch-tag">Hệ Thống Cốt Lõi</span>
+        <h3 class="ch-title">4 Siêu Năng Lực Biến Claude Thành Nhân Viên Thực Thụ</h3>
+        <p class="ch-desc">Claude.md, Skills, Connectors, Scheduled Tasks — hướng dẫn từng bước thiết lập hệ thống hoàn chỉnh. Kết hợp đúng cách, Claude chạy 24/7 không cần bạn ngồi đó.</p>
+        <div class="ch-chips">
+          <span class="chip">File Claude.md</span>
+          <span class="chip">Kết nối 38+ app</span>
+          <span class="chip">Lên lịch tự động</span>
+        </div>
+      </div>
+
+      <div class="ch-card reveal">
+        <span class="ch-num">03</span>
+        <span class="ch-icon">🎯</span>
+        <span class="ch-tag">Skills Thực Chiến</span>
+        <h3 class="ch-title">7 Skills Không Thể Thiếu — Hướng Dẫn Cài Đặt & Sử Dụng</h3>
+        <p class="ch-desc">Morning Briefing, Research Assistant, Meeting Notes, Slide Generator, Visual Explainer, Diagram Generator, Skill Creator. Mỗi skill kèm hướng dẫn cài đặt chi tiết và use case thực tế.</p>
+        <div class="ch-chips">
+          <span class="chip">7 skills đầy đủ</span>
+          <span class="chip">Use case thực tế</span>
+          <span class="chip">Tiết kiệm 85%+ thời gian</span>
+        </div>
+      </div>
+
+      <div class="ch-card reveal">
+        <span class="ch-num">04</span>
+        <span class="ch-icon">🔬</span>
+        <span class="ch-tag">Chọn Đúng Công Cụ</span>
+        <h3 class="ch-title">Co-work vs Claude Code — Nên Dùng Cái Nào?</h3>
+        <p class="ch-desc">So sánh toàn diện hai công cụ mạnh nhất của Anthropic. Cây quyết định giúp bạn chọn đúng ngay lần đầu. Khi nào kết hợp cả hai để đạt hiệu quả tối đa.</p>
+        <div class="ch-chips">
+          <span class="chip">So sánh chi tiết</span>
+          <span class="chip">Cây quyết định</span>
+          <span class="chip">Kết hợp tối ưu</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FEATURES ══════════ -->
+<section id="features" class="section">
+  <div class="section-inner">
+    <div class="s-label reveal">
+      <span class="s-label-line"></span>
+      <span class="s-label-text">Tại Sao Ebook Này</span>
+    </div>
+    <h2 class="s-heading reveal">Không Phải Lý Thuyết —<br><em>Hệ Thống Thực Chiến</em></h2>
+
+    <div class="features-layout reveal">
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="fi-icon">📊</div>
+          <div>
+            <div class="fi-title">Biểu Đồ & Sơ Đồ Trực Quan</div>
+            <div class="fi-desc">Mọi khái niệm phức tạp được mô hình hóa thành sơ đồ rõ ràng. Đọc hiểu nhanh gấp 3 lần so với đọc văn bản thuần túy.</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="fi-icon">🛠️</div>
+          <div>
+            <div class="fi-title">Hướng Dẫn Từng Bước Có Ảnh</div>
+            <div class="fi-desc">Không bỏ qua bất kỳ bước nào. Từ lúc tải app đến lúc có scheduled task chạy tự động lúc 7 giờ sáng — tất cả đều có hướng dẫn cụ thể.</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="fi-icon">🌐</div>
+          <div>
+            <div class="fi-title">Tiếng Việt Hoàn Toàn</div>
+            <div class="fi-desc">Không cần lo lắng về rào cản ngôn ngữ. Toàn bộ nội dung được biên soạn bằng tiếng Việt tự nhiên, dễ đọc, dễ áp dụng ngay.</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="fi-icon">⚡</div>
+          <div>
+            <div class="fi-title">Áp Dụng Được Ngay Hôm Nay</div>
+            <div class="fi-desc">Không lý thuyết suông. Mỗi chương kết thúc với action items cụ thể — bạn có thể bắt đầu tự động hóa công việc ngay trong buổi chiều đọc xong.</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="fi-icon">🔄</div>
+          <div>
+            <div class="fi-title">Cập Nhật Miễn Phí Vĩnh Viễn</div>
+            <div class="fi-desc">Claude Co-work phát triển nhanh. Mỗi khi có tính năng mới quan trọng, ebook được cập nhật và bạn nhận miễn phí — không mất thêm đồng nào.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="visual-panel">
+        <div class="vc vc1">
+          <span class="vc-label">Hiệu quả tiết kiệm thời gian</span>
+          <span class="vc-big">85%</span>
+          <span class="vc-text">Thời gian tiết kiệm trung bình khi dùng đúng 7 skills được hướng dẫn trong ebook</span>
+          <div class="prog-stat">
+            <div class="prog-label"><span>Morning Briefing</span><span>90%</span></div>
+            <div class="prog-track"><div class="prog-fill" style="width:90%"></div></div>
+          </div>
+          <div class="prog-stat" style="margin-top:12px">
+            <div class="prog-label"><span>Slide Generator</span><span>95%</span></div>
+            <div class="prog-track"><div class="prog-fill" style="width:95%"></div></div>
+          </div>
+          <div class="prog-stat" style="margin-top:12px">
+            <div class="prog-label"><span>Research Assistant</span><span>85%</span></div>
+            <div class="prog-track"><div class="prog-fill" style="width:85%"></div></div>
+          </div>
+        </div>
+
+        <div class="vc vc2">
+          <span class="vc-label">Người không chuyên kỹ thuật áp dụng được</span>
+          <span class="vc-big">100%</span>
+          <span class="vc-text">Claude Co-work không yêu cầu biết lập trình hay dùng terminal. Nếu bạn biết dùng điện thoại, bạn làm được.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TESTIMONIALS ══════════ -->
+<section id="social" class="section">
+  <div class="section-inner">
+    <div class="s-label reveal" style="justify-content:center">
+      <span class="s-label-line"></span>
+      <span class="s-label-text">Phản Hồi Người Đọc</span>
+      <span class="s-label-line" style="transform:scaleX(-1)"></span>
+    </div>
+    <h2 class="s-heading reveal" style="text-align:center">Họ Nói Gì Sau Khi<br><em>Đọc Xong?</em></h2>
+
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <span class="stars">★★★★★</span>
+        <p class="testi-q">"Tôi đọc xong chương 2 và ngay hôm đó đã thiết lập được Morning Briefing tự động. Sáng hôm sau thức dậy đã có báo cáo lịch và email chờ sẵn trong Slack — cảm giác có trợ lý riêng thật sự."</p>
+        <div class="testi-author">
+          <div class="author-av">M</div>
+          <div>
+            <span class="author-name">Minh Trí</span>
+            <span class="author-role">Marketing Manager, Hà Nội</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <span class="stars">★★★★★</span>
+        <p class="testi-q">"Trước đây mỗi buổi họp tôi mất cả tiếng để tổng hợp ghi chú. Giờ tôi chỉ dán transcript vào, 30 giây sau có ngay danh sách action items rõ ràng. Ebook này hoàn vốn sau buổi họp đầu tiên."</p>
+        <div class="testi-author">
+          <div class="author-av">L</div>
+          <div>
+            <span class="author-name">Lan Anh</span>
+            <span class="author-role">Startup Founder, TP. HCM</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <span class="stars">★★★★★</span>
+        <p class="testi-q">"Tưởng phải biết code mới dùng được. Hóa ra không cần gì hết. Chỉ sau một buổi chiều làm theo hướng dẫn, tôi đã có 5 connectors kết nối và 3 scheduled task chạy mỗi ngày. Đáng từng đồng."</p>
+        <div class="testi-author">
+          <div class="author-av">H</div>
+          <div>
+            <span class="author-name">Hùng Phát</span>
+            <span class="author-role">Freelance Designer, Đà Nẵng</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PRICING ══════════ -->
+<section id="pricing" class="section">
+  <div class="section-inner" style="text-align:center">
+    <div class="s-label reveal" style="justify-content:center">
+      <span class="s-label-line"></span>
+      <span class="s-label-text">Sở Hữu Ngay</span>
+      <span class="s-label-line" style="transform:scaleX(-1)"></span>
+    </div>
+    <h2 class="s-heading reveal">Đầu Tư Một Lần —<br><em>Tiết Kiệm Hàng Giờ Mỗi Ngày</em></h2>
+
+    <div class="pricing-wrap reveal">
+      <div class="pricing-card">
+        <div class="p-glow"></div>
+        <span class="p-badge">✦ Giá Ra Mắt — Giới Hạn Thời Gian ✦</span>
+        <p class="p-title">Trọn bộ ebook "Claude Co-work: Nhân Viên AI 24/7"</p>
+
+        <div class="price-row">
+          <span class="price-cur">₫</span>
+          <span class="price-amt">79k</span>
+        </div>
+        <span class="price-old">Giá gốc: ₫199.000</span>
+
+        <div class="p-divider"></div>
+
+        <ul class="p-features">
+          <li>Toàn bộ 4 chương — hướng dẫn từ zero đến tự động hóa hoàn toàn</li>
+          <li>Sơ đồ & biểu đồ trực quan mô hình hóa mọi khái niệm</li>
+          <li>Hướng dẫn cài đặt 7 skills thực chiến (Morning Briefing, Research, Slides...)</li>
+          <li>Danh sách 38+ connectors và cách kết nối Zapier MCP</li>
+          <li>File PDF cao cấp — đọc được trên mọi thiết bị, offline hoàn toàn</li>
+          <li>Cập nhật miễn phí tất cả phiên bản tiếp theo</li>
+          <li>Hỗ trợ trực tiếp qua email trong 30 ngày</li>
+        </ul>
+
+        <a href="#" class="btn-cta">Tải Về Ngay — Chỉ ₫79.000</a>
+        <p class="p-note">✦ Bảo đảm hoàn tiền 100% trong 7 ngày · Thanh toán an toàn ✦</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ URGENCY ══════════ -->
+<section id="urgency" class="reveal">
+  <h2 class="urg-title">Mỗi Ngày Không Dùng Co-work Đúng Cách,<br><em>Bạn Đang Lãng Phí Hàng Giờ Làm Việc Thủ Công</em></h2>
+  <p class="urg-sub">Trong khi bạn đọc bài này, người khác đang để AI làm thay họ — miễn phí, tự động, 24/7.</p>
+  <a href="#pricing" class="urg-cta">
+    <span>Bắt Đầu Ngay Hôm Nay — ₫79.000</span>
+    <span>→</span>
+  </a>
+</section>
+
+<!-- ══════════ FAQ ══════════ -->
+<section id="faq" class="section">
+  <div class="section-inner">
+    <div class="s-label reveal" style="justify-content:center">
+      <span class="s-label-line"></span>
+      <span class="s-label-text">Câu Hỏi Thường Gặp</span>
+      <span class="s-label-line" style="transform:scaleX(-1)"></span>
+    </div>
+    <h2 class="s-heading reveal" style="text-align:center">Bạn Đang<em> Thắc Mắc?</em></h2>
+
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <div class="faq-q">Tôi không biết gì về kỹ thuật, có đọc được không?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Hoàn toàn có thể. Claude Co-work được thiết kế cho mọi người — không cần biết lập trình, không cần dùng terminal. Nếu bạn biết dùng điện thoại và gõ phím, bạn có thể làm được mọi thứ trong ebook này. Có hướng dẫn từng bước rất cụ thể.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Tôi cần dùng Claude trả phí (Pro) không?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">App Claude desktop (Co-work) miễn phí tải về. Tuy nhiên để dùng các tính năng nâng cao như Scheduled Tasks và nhiều connectors, bạn cần tài khoản Claude Pro (~$20/tháng). Ebook có giải thích rõ tính năng nào cần Pro và cách tối ưu chi phí.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Tôi sẽ nhận được gì sau khi mua?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Bạn nhận ngay file PDF cao cấp với đầy đủ 4 chương, biểu đồ trực quan và sơ đồ mô hình hóa. File được tối ưu cho mọi thiết bị — đọc offline trên điện thoại, máy tính bảng hay laptop đều hoàn hảo. Không cần kết nối internet để đọc.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Ebook này khác gì so với các bài viết miễn phí trên mạng?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Các bài viết trên mạng thường giải thích lý thuyết chung chung. Ebook này là hệ thống thực chiến hoàn chỉnh bằng tiếng Việt — từ thiết lập ban đầu đến tự động hóa hoàn toàn, với biểu đồ rõ ràng và action items cụ thể ở cuối mỗi chương. Bạn đọc xong là làm được ngay.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Chính sách hoàn tiền như thế nào?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Chúng tôi cam kết hoàn tiền 100% trong vòng 7 ngày nếu bạn không hài lòng — không cần giải thích lý do. Sự hài lòng của bạn là ưu tiên số một. Chỉ cần gửi email yêu cầu, chúng tôi hoàn tiền trong vòng 24 giờ.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Nội dung có được cập nhật khi Claude Co-work ra tính năng mới không?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Có. Claude Co-work đang phát triển rất nhanh và Anthropic thêm tính năng mới thường xuyên. Khi có cập nhật quan trọng, ebook sẽ được cập nhật và bạn nhận phiên bản mới hoàn toàn miễn phí — mãi mãi, không giới hạn.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PAYMENT SECTION ══════════ -->
+<section id="mua-ngay" style="padding:100px 20px;background:linear-gradient(180deg,#0a0804 0%,#120f06 100%);text-align:center;">
+  <div style="max-width:560px;margin:0 auto;">
+
+    <div style="font-family:'Jost',sans-serif;font-size:12px;letter-spacing:4px;color:#b8973a;text-transform:uppercase;margin-bottom:16px;">Sở Hữu Ngay Hôm Nay</div>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,5vw,42px);font-weight:300;color:#faf4e8;line-height:1.2;margin-bottom:12px;">
+      Claude Co-work: Nhân Viên AI 24/7
+    </h2>
+    <p style="font-family:'Jost',sans-serif;color:#6b5d42;font-size:14px;margin-bottom:32px;letter-spacing:1px;">
+      Thanh toán an toàn · Tối thiểu <span style="color:#b8973a;font-weight:600;">99.000đ</span>
+    </p>
+
+    <!-- TAB chọn chế độ -->
+    <div style="display:flex;border:1px solid rgba(184,151,58,0.2);border-radius:2px;margin-bottom:32px;overflow:hidden;">
+      <button id="tab-real" onclick="switchTab('real')" style="
+        flex:1;padding:12px;font-family:'Jost',sans-serif;font-size:12px;font-weight:600;
+        letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;transition:all .3s;
+        background:linear-gradient(135deg,#b8973a,#d4af5a);color:#0a0804;
+      ">🏦 Vietcombank API</button>
+      <button id="tab-sim" onclick="switchTab('sim')" style="
+        flex:1;padding:12px;font-family:'Jost',sans-serif;font-size:12px;font-weight:600;
+        letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;transition:all .3s;
+        background:transparent;color:#6b5d42;
+      ">🧪 Giả Lập (Test)</button>
+    </div>
+
+    <!-- PANEL: Vietcombank API thật -->
+    <div id="panel-real">
+      <div style="
+        background:linear-gradient(135deg,#13100a,#1a1509);
+        border:1px solid rgba(184,151,58,0.25);
+        border-radius:4px;padding:40px 36px;position:relative;overflow:hidden;
+      ">
+        <div style="position:absolute;top:-60px;right:-60px;width:180px;height:180px;background:radial-gradient(circle,rgba(184,151,58,0.08),transparent 70%);pointer-events:none;"></div>
+
+        <!-- API Key -->
+        <div style="margin-bottom:16px;text-align:left;">
+          <label style="font-family:'Jost',sans-serif;font-size:11px;letter-spacing:3px;color:#6b5d42;text-transform:uppercase;display:block;margin-bottom:8px;">Vietcombank API Key</label>
+          <input type="password" id="vcb-apikey" placeholder="Nhập API Key của bạn"
+            style="width:100%;padding:14px 16px;font-family:'Jost',sans-serif;font-size:14px;
+            background:rgba(184,151,58,0.05);border:1px solid rgba(184,151,58,0.2);border-radius:2px;
+            color:#faf4e8;outline:none;box-sizing:border-box;transition:border-color .3s;"
+            onfocus="this.style.borderColor='rgba(184,151,58,0.6)'"
+            onblur="this.style.borderColor='rgba(184,151,58,0.2)'"/>
+        </div>
+
+        <!-- Merchant ID -->
+        <div style="margin-bottom:16px;text-align:left;">
+          <label style="font-family:'Jost',sans-serif;font-size:11px;letter-spacing:3px;color:#6b5d42;text-transform:uppercase;display:block;margin-bottom:8px;">Merchant ID</label>
+          <input type="text" id="vcb-merchant" placeholder="Nhập Merchant ID"
+            style="width:100%;padding:14px 16px;font-family:'Jost',sans-serif;font-size:14px;
+            background:rgba(184,151,58,0.05);border:1px solid rgba(184,151,58,0.2);border-radius:2px;
+            color:#faf4e8;outline:none;box-sizing:border-box;transition:border-color .3s;"
+            onfocus="this.style.borderColor='rgba(184,151,58,0.6)'"
+            onblur="this.style.borderColor='rgba(184,151,58,0.2)'"/>
+        </div>
+
+        <!-- Số tiền -->
+        <div style="margin-bottom:24px;text-align:left;">
+          <label style="font-family:'Jost',sans-serif;font-size:11px;letter-spacing:3px;color:#6b5d42;text-transform:uppercase;display:block;margin-bottom:8px;">Số Tiền (VNĐ)</label>
+          <div style="position:relative;">
+            <span style="position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#b8973a;font-size:16px;">₫</span>
+            <input type="number" id="vcb-amount" placeholder="99000" min="99000"
+              style="width:100%;padding:14px 16px 14px 40px;font-family:'Jost',sans-serif;font-size:16px;
+              background:rgba(184,151,58,0.05);border:1px solid rgba(184,151,58,0.2);border-radius:2px;
+              color:#faf4e8;outline:none;box-sizing:border-box;transition:border-color .3s;"
+              onfocus="this.style.borderColor='rgba(184,151,58,0.6)'"
+              onblur="this.style.borderColor='rgba(184,151,58,0.2)'"/>
+          </div>
+        </div>
+
+        <button onclick="handleVCBPayment()" style="
+          width:100%;padding:18px;
+          background:linear-gradient(135deg,#b8973a,#d4af5a);color:#0a0804;
+          font-family:'Jost',sans-serif;font-size:13px;font-weight:600;
+          letter-spacing:3px;text-transform:uppercase;border:none;border-radius:2px;cursor:pointer;
+        " onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
+          Thanh Toán Qua Vietcombank
+        </button>
+
+        <div id="vcb-loading" style="display:none;margin-top:20px;">
+          <div style="font-family:'Jost',sans-serif;font-size:13px;color:#b8973a;letter-spacing:2px;animation:pulse 1.5s infinite;">
+            ⟳ Đang kết nối Vietcombank...
+          </div>
+        </div>
+        <div id="vcb-error" style="display:none;margin-top:16px;padding:12px 16px;
+          background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.25);border-radius:2px;
+          font-family:'Jost',sans-serif;font-size:13px;color:#fca5a5;letter-spacing:1px;"></div>
+      </div>
+
+      <p style="font-family:'Jost',sans-serif;font-size:11px;color:#3d3321;margin-top:16px;letter-spacing:2px;">
+        💡 Chưa có API? Chuyển sang tab <strong style="color:#b8973a;">Giả Lập</strong> để test trước
+      </p>
+    </div>
+
+    <!-- PANEL: Giả lập test -->
+    <div id="panel-sim" style="display:none;">
+      <div style="
+        background:linear-gradient(135deg,#0d1209,#111a0d);
+        border:1px solid rgba(34,197,94,0.2);
+        border-radius:4px;padding:40px 36px;position:relative;overflow:hidden;
+      ">
+        <div style="
+          display:inline-block;padding:6px 16px;margin-bottom:24px;
+          background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);border-radius:20px;
+          font-family:'Jost',sans-serif;font-size:11px;letter-spacing:3px;color:#4ade80;text-transform:uppercase;
+        ">🧪 Chế Độ Giả Lập — Không thu tiền thật</div>
+
+        <div style="margin-bottom:16px;text-align:left;">
+          <label style="font-family:'Jost',sans-serif;font-size:11px;letter-spacing:3px;color:#6b5d42;text-transform:uppercase;display:block;margin-bottom:8px;">Họ và Tên</label>
+          <input type="text" id="sim-name" placeholder="Nguyễn Văn A"
+            style="width:100%;padding:14px 16px;font-family:'Jost',sans-serif;font-size:14px;
+            background:rgba(34,197,94,0.04);border:1px solid rgba(34,197,94,0.15);border-radius:2px;
+            color:#faf4e8;outline:none;box-sizing:border-box;transition:border-color .3s;"
+            onfocus="this.style.borderColor='rgba(34,197,94,0.5)'"
+            onblur="this.style.borderColor='rgba(34,197,94,0.15)'"/>
+        </div>
+
+        <div style="margin-bottom:16px;text-align:left;">
+          <label style="font-family:'Jost',sans-serif;font-size:11px;letter-spacing:3px;color:#6b5d42;text-transform:uppercase;display:block;margin-bottom:8px;">Email</label>
+          <input type="email" id="sim-email" placeholder="email@example.com"
+            style="width:100%;padding:14px 16px;font-family:'Jost',sans-serif;font-size:14px;
+            background:rgba(34,197,94,0.04);border:1px solid rgba(34,197,94,0.15);border-radius:2px;
+            color:#faf4e8;outline:none;box-sizing:border-box;transition:border-color .3s;"
+            onfocus="this.style.borderColor='rgba(34,197,94,0.5)'"
+            onblur="this.style.borderColor='rgba(34,197,94,0.15)'"/>
+        </div>
+
+        <div style="margin-bottom:16px;text-align:left;">
+          <label style="font-family:'Jost',sans-serif;font-size:11px;letter-spacing:3px;color:#6b5d42;text-transform:uppercase;display:block;margin-bottom:8px;">Số Điện Thoại</label>
+          <input type="tel" id="sim-phone" placeholder="0901 234 567"
+            style="width:100%;padding:14px 16px;font-family:'Jost',sans-serif;font-size:14px;
+            background:rgba(34,197,94,0.04);border:1px solid rgba(34,197,94,0.15);border-radius:2px;
+            color:#faf4e8;outline:none;box-sizing:border-box;transition:border-color .3s;"
+            onfocus="this.style.borderColor='rgba(34,197,94,0.5)'"
+            onblur="this.style.borderColor='rgba(34,197,94,0.15)'"/>
+        </div>
+
+        <div style="margin-bottom:24px;text-align:left;">
+          <label style="font-family:'Jost',sans-serif;font-size:11px;letter-spacing:3px;color:#6b5d42;text-transform:uppercase;display:block;margin-bottom:8px;">Số Tiền (VNĐ)</label>
+          <div style="position:relative;">
+            <span style="position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#4ade80;font-size:16px;">₫</span>
+            <input type="number" id="sim-amount" placeholder="99000" min="99000"
+              style="width:100%;padding:14px 16px 14px 40px;font-family:'Jost',sans-serif;font-size:16px;
+              background:rgba(34,197,94,0.04);border:1px solid rgba(34,197,94,0.15);border-radius:2px;
+              color:#faf4e8;outline:none;box-sizing:border-box;"
+              onfocus="this.style.borderColor='rgba(34,197,94,0.5)'"
+              onblur="this.style.borderColor='rgba(34,197,94,0.15)'"/>
+          </div>
+        </div>
+
+        <button onclick="handleSimPayment()" style="
+          width:100%;padding:18px;
+          background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;
+          font-family:'Jost',sans-serif;font-size:13px;font-weight:600;
+          letter-spacing:3px;text-transform:uppercase;border:none;border-radius:2px;cursor:pointer;
+        " onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
+          Giả Lập Thanh Toán Thành Công
+        </button>
+
+        <div id="sim-error" style="display:none;margin-top:16px;padding:12px 16px;
+          background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.25);border-radius:2px;
+          font-family:'Jost',sans-serif;font-size:13px;color:#fca5a5;letter-spacing:1px;"></div>
+      </div>
+    </div>
+
+    <!-- KẾT QUẢ THÀNH CÔNG — dùng chung cho cả 2 chế độ -->
+    <div id="payment-success" style="display:none;margin-top:32px;">
+      <div style="
+        background:linear-gradient(135deg,#13100a,#1a1509);
+        border:1px solid rgba(184,151,58,0.4);
+        border-radius:4px;padding:40px 36px;
+      ">
+        <div style="font-size:48px;margin-bottom:16px;">✦</div>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;color:#faf4e8;margin-bottom:8px;">Cảm Ơn Bạn!</p>
+        <p id="success-name-msg" style="font-family:'Jost',sans-serif;font-size:13px;color:#6b5d42;letter-spacing:1px;margin-bottom:32px;"></p>
+        <a id="download-btn" href="#" download style="
+          display:block;padding:20px;
+          background:linear-gradient(135deg,#b8973a,#d4af5a);
+          color:#0a0804;font-family:'Jost',sans-serif;font-size:14px;font-weight:700;
+          letter-spacing:3px;text-transform:uppercase;border-radius:2px;text-decoration:none;
+          transition:opacity .3s;
+        " onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
+          ↓ Tải Ebook Ngay
+        </a>
+        <p style="font-family:'Jost',sans-serif;font-size:11px;color:#3d3321;margin-top:20px;letter-spacing:2px;">
+          🔒 Link tải hợp lệ trong phiên này
+        </p>
+      </div>
+    </div>
+
+    <p style="font-family:'Jost',sans-serif;font-size:11px;color:#3d3321;margin-top:24px;letter-spacing:2px;text-transform:uppercase;">
+      🔒 Giao dịch an toàn · Hoàn tiền 100% trong 7 ngày
+    </p>
+  </div>
+</section>
+
+<style>
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+</style>
+
+<script>
+// ═══════════════════════════════════════════
+// CẤU HÌNH — chỉ cần thay 2 dòng này
+// ═══════════════════════════════════════════
+var EBOOK_URL  = "https://banebookonline.vercel.app/ebook.pdf"; // ← tên file PDF thật
+var MIN_AMOUNT = 99000; // ← giá tối thiểu
+
+// ── Chuyển tab ──
+function switchTab(tab) {
+  var isReal = tab === 'real';
+  document.getElementById('panel-real').style.display = isReal ? 'block' : 'none';
+  document.getElementById('panel-sim').style.display  = isReal ? 'none'  : 'block';
+  document.getElementById('tab-real').style.background = isReal ? 'linear-gradient(135deg,#b8973a,#d4af5a)' : 'transparent';
+  document.getElementById('tab-real').style.color      = isReal ? '#0a0804' : '#6b5d42';
+  document.getElementById('tab-sim').style.background  = isReal ? 'transparent' : 'linear-gradient(135deg,#16a34a,#22c55e)';
+  document.getElementById('tab-sim').style.color       = isReal ? '#6b5d42' : '#fff';
+  document.getElementById('payment-success').style.display = 'none';
+}
+
+// ── Hiện kết quả tải ──
+function showDownload(name) {
+  var msg = name ? 'Ebook đã sẵn sàng cho ' + name : 'Ebook đã sẵn sàng để tải về';
+  document.getElementById('success-name-msg').textContent = msg;
+  document.getElementById('download-btn').href = EBOOK_URL;
+  document.getElementById('payment-success').style.display = 'block';
+  document.getElementById('payment-success').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+// ── Vietcombank API thật ──
+function handleVCBPayment() {
+  var apiKey   = document.getElementById('vcb-apikey').value.trim();
+  var merchant = document.getElementById('vcb-merchant').value.trim();
+  var amount   = parseInt(document.getElementById('vcb-amount').value, 10);
+  var errorEl  = document.getElementById('vcb-error');
+  var loadEl   = document.getElementById('vcb-loading');
+
+  errorEl.style.display = 'none';
+
+  if (!apiKey)            { errorEl.textContent = '⚠ Vui lòng nhập API Key.';        errorEl.style.display='block'; return; }
+  if (!merchant)          { errorEl.textContent = '⚠ Vui lòng nhập Merchant ID.';    errorEl.style.display='block'; return; }
+  if (!amount || amount < MIN_AMOUNT) {
+    errorEl.textContent = '⚠ Số tiền tối thiểu là ' + MIN_AMOUNT.toLocaleString('vi-VN') + 'đ.';
+    errorEl.style.display = 'block'; return;
+  }
+
+  loadEl.style.display = 'block';
+
+  // Gọi Vietcombank Payment Gateway API
+  fetch('https://sandbox.vietcombank.com.vn/api/v1/payment/create', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + apiKey,
+      'X-Merchant-ID': merchant
+    },
+    body: JSON.stringify({
+      amount: amount,
+      currency: 'VND',
+      orderInfo: 'Ebook Claude Co-work',
+      returnUrl: window.location.href,
+      notifyUrl: window.location.href
+    })
+  })
+  .then(function(res) { return res.json(); })
+  .then(function(data) {
+    loadEl.style.display = 'none';
+    if (data && (data.status === 'success' || data.code === '00')) {
+      // Thanh toán thành công → hiện nút tải
+      showDownload('');
+    } else if (data && data.payUrl) {
+      // Redirect sang trang thanh toán VCB
+      window.location.href = data.payUrl;
+    } else {
+      errorEl.textContent = '⚠ Lỗi: ' + (data.message || 'Không kết nối được Vietcombank. Kiểm tra lại API Key.');
+      errorEl.style.display = 'block';
+    }
+  })
+  .catch(function(err) {
+    loadEl.style.display = 'none';
+    errorEl.textContent = '⚠ Không kết nối được API. Kiểm tra API Key và Merchant ID.';
+    errorEl.style.display = 'block';
+  });
+}
+
+// ── Giả lập thanh toán (test) ──
+function handleSimPayment() {
+  var name    = document.getElementById('sim-name').value.trim();
+  var email   = document.getElementById('sim-email').value.trim();
+  var phone   = document.getElementById('sim-phone').value.trim();
+  var amount  = parseInt(document.getElementById('sim-amount').value, 10);
+  var errorEl = document.getElementById('sim-error');
+
+  errorEl.style.display = 'none';
+
+  if (!name)  { errorEl.textContent = '⚠ Vui lòng nhập họ và tên.';       errorEl.style.display='block'; return; }
+  if (!email) { errorEl.textContent = '⚠ Vui lòng nhập email.';            errorEl.style.display='block'; return; }
+  if (!phone) { errorEl.textContent = '⚠ Vui lòng nhập số điện thoại.';   errorEl.style.display='block'; return; }
+  if (!amount || amount < MIN_AMOUNT) {
+    errorEl.textContent = '⚠ Số tiền tối thiểu là ' + MIN_AMOUNT.toLocaleString('vi-VN') + 'đ.';
+    errorEl.style.display = 'block'; return;
+  }
+
+  // Giả lập xử lý 1.5 giây
+  var btn = event.target;
+  btn.textContent = '⟳ Đang xử lý...';
+  btn.disabled = true;
+  setTimeout(function() {
+    btn.textContent = 'Giả Lập Thanh Toán Thành Công';
+    btn.disabled = false;
+    showDownload(name);
+  }, 1500);
+}
+</script>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <span class="footer-logo">Claude Co-work: Nhân Viên AI 24/7</span>
+  <span class="footer-note">© 2025 · Ebook Cao Cấp · Bảo Lưu Mọi Quyền</span>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.left=mx-4+'px';cursor.style.top=my-4+'px';
+});
+(function animRing(){
+  rx+=(mx-rx)*.15;ry+=(my-ry)*.15;
+  ring.style.left=rx-16+'px';ring.style.top=ry-16+'px';
+  requestAnimationFrame(animRing);
+})();
+document.querySelectorAll('a,button,.faq-q,.ch-card,.testi-card,.pain-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.transform='scale(2.5)';ring.style.transform='scale(1.5)';});
+  el.addEventListener('mouseleave',()=>{cursor.style.transform='scale(1)';ring.style.transform='scale(1)';});
+});
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      e.target.style.transitionDelay=(i*.08)+'s';
+      e.target.classList.add('visible');
+    }
+  });
+},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// FAQ accordion
+document.querySelectorAll('.faq-item').forEach(item=>{
+  item.querySelector('.faq-q').addEventListener('click',()=>{
+    const open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!open)item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
